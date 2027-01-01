@@ -4,6 +4,7 @@
 // Repository Baseline Suite: componentashwrath/playwright-e2e-harness (edition fa758587b3af)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "cypress";
 const SKILL_TITLE = "Cypress";

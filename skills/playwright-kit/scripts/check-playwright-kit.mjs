@@ -4,6 +4,7 @@
 // Repository Baseline Suite: componentashwrath/playwright-e2e-harness (edition d5c80b382f40)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "playwright-kit";
 const SKILL_TITLE = "Playwright Kit";

@@ -4,6 +4,7 @@
 // Repository Baseline Suite: componentashwrath/playwright-e2e-harness (edition 403b8f265c2e)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "javascript";
 const SKILL_TITLE = "JavaScript";
