@@ -4,7 +4,7 @@ description: "Production software testing discipline emphasizing deterministic c
 license: MIT
 metadata:
   category: "Software Architecture & Quality"
-  version: "2.2.3"
+  version: "2.4.0"
 ---
 
 # Testing
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Writing parameterized boundary tests covering precision rounding, empty/max inputs, idempotency, and error paths
 - Eliminating brittle mock-heavy tests and flaky timing sleeps by injecting deterministic clocks, fakes, and ports
 - Enforcing regression tests that reproduce reported defects before fixing production logic
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-testing.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/testing/scripts/check-testing.mjs --json || node .claude/skills/testing/scripts/check-testing.mjs --json || node .cursor/skills/testing/scripts/check-testing.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/testing/scripts/check-testing.mjs`, `.claude/skills/testing/scripts/check-testing.mjs`, or `.cursor/skills/testing/scripts/check-testing.mjs`.)*
 
 ## Architecture & Implementation Rules
 

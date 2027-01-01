@@ -4,7 +4,7 @@ description: "Production Playwright end-to-end testing using isolated `test.exte
 license: MIT
 metadata:
   category: "Browser E2E & Automation"
-  version: "2.2.3"
+  version: "2.4.0"
 ---
 
 # Playwright
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Building reusable authenticated or seeded browser contexts via typed `test.extend` fixtures
 - Intercepting unstable third-party endpoints cleanly with `page.route` while asserting request payloads
 - Configuring Playwright CI sharding, trace-on-first-retry artifacts, and uncaught `pageerror` failure gates
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-playwright.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/playwright/scripts/check-playwright.mjs --json || node .claude/skills/playwright/scripts/check-playwright.mjs --json || node .cursor/skills/playwright/scripts/check-playwright.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/playwright/scripts/check-playwright.mjs`, `.claude/skills/playwright/scripts/check-playwright.mjs`, or `.cursor/skills/playwright/scripts/check-playwright.mjs`.)*
 
 ## Architecture & Implementation Rules
 

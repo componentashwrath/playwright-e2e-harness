@@ -4,7 +4,7 @@ description: "Production web scraping and structured data extraction enforcing `
 license: MIT
 metadata:
   category: "Browser E2E & Automation"
-  version: "2.2.3"
+  version: "2.4.0"
 ---
 
 # Scraping
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Extracting structured metadata cleanly from JSON-LD `<script type="application/ld+json">` and semantic HTML
 - Reducing bandwidth and repeat server load using conditional `ETag`/`If-None-Match` caching and URL canonicalization
 - Hardening ingestion pipelines against oversized responses, redirect loops, encoding errors, and layout drift
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-scraping.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/scraping/scripts/check-scraping.mjs --json || node .claude/skills/scraping/scripts/check-scraping.mjs --json || node .cursor/skills/scraping/scripts/check-scraping.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/scraping/scripts/check-scraping.mjs`, `.claude/skills/scraping/scripts/check-scraping.mjs`, or `.cursor/skills/scraping/scripts/check-scraping.mjs`.)*
 
 ## Architecture & Implementation Rules
 

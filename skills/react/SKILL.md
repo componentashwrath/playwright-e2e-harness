@@ -4,7 +4,7 @@ description: "Production React 19 component engineering using concurrent transit
 license: MIT
 metadata:
   category: "Frontend Frameworks"
-  version: "2.2.3"
+  version: "2.4.0"
 ---
 
 # React
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Modeling complex multi-field component state transitions via typed `useReducer` discriminated actions
 - Eliminating stale fetch race conditions and memory leaks with `AbortController` effect cleanup
 - Composing accessible React components with `useId`, native ref props, and ARIA live status feedback
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-react.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/react/scripts/check-react.mjs --json || node .claude/skills/react/scripts/check-react.mjs --json || node .cursor/skills/react/scripts/check-react.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/react/scripts/check-react.mjs`, `.claude/skills/react/scripts/check-react.mjs`, or `.cursor/skills/react/scripts/check-react.mjs`.)*
 
 ## Architecture & Implementation Rules
 

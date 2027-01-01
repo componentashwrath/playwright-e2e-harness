@@ -4,7 +4,7 @@ description: "Production Cypress E2E testing using cached `cy.session()` authent
 license: MIT
 metadata:
   category: "Browser E2E & Automation"
-  version: "2.2.3"
+  version: "2.4.0"
 ---
 
 # Cypress
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Accelerating authenticated suites via `cy.session()` with explicit `validate` health checks
 - Structuring resilient `data-cy` selector conventions and typed custom commands in `cypress/support/commands.ts`
 - Asserting exact outbound API request payloads and error-state UI recovery deterministically in CI
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-cypress.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/cypress/scripts/check-cypress.mjs --json || node .claude/skills/cypress/scripts/check-cypress.mjs --json || node .cursor/skills/cypress/scripts/check-cypress.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/cypress/scripts/check-cypress.mjs`, `.claude/skills/cypress/scripts/check-cypress.mjs`, or `.cursor/skills/cypress/scripts/check-cypress.mjs`.)*
 
 ## Architecture & Implementation Rules
 

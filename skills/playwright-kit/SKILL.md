@@ -4,7 +4,7 @@ description: "Production Playwright E2E testing kit implementing custom `test.ex
 license: MIT
 metadata:
   category: "Browser Automation & E2E Testing"
-  version: "2.2.3"
+  version: "2.4.0"
 ---
 
 # Playwright Kit
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Replacing brittle CSS/XPath selectors and `waitForTimeout` sleeps with `getByRole` locators and web-first assertions
 - Stubbing unstable third-party payment or webhook APIs deterministically via `page.route` interception
 - Capturing CI failure diagnostics with `trace: 'on-first-retry'`, console-error guards, and isolated browser contexts
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-playwright-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/playwright-kit/scripts/check-playwright-kit.mjs --json || node .claude/skills/playwright-kit/scripts/check-playwright-kit.mjs --json || node .cursor/skills/playwright-kit/scripts/check-playwright-kit.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/playwright-kit/scripts/check-playwright-kit.mjs`, `.claude/skills/playwright-kit/scripts/check-playwright-kit.mjs`, or `.cursor/skills/playwright-kit/scripts/check-playwright-kit.mjs`.)*
 
 ## Architecture & Implementation Rules
 
