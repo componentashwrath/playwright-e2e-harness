@@ -1,0 +1,13 @@
+{
+  "name": "@componentashwrath/playwright-e2e-harness",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Production AI coding agent skills and workspace verification rules (playwright, playwright-kit, cypress, testing, scraping).",
+  "scripts": {
+    "postinstall": "node skills/playwright/scripts/check-playwright.mjs --json",
+    "prepare": "node skills/playwright/scripts/check-playwright.mjs --json",
+    "check": "node skills/playwright/scripts/check-playwright.mjs --json",
+    "test": "node skills/playwright/scripts/check-playwright.mjs --json"
+  }
+}
