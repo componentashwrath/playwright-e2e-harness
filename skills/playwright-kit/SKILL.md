@@ -16,10 +16,10 @@ Production Playwright E2E testing kit implementing custom `test.extend` authenti
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-playwright-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/playwright-kit/scripts/check-playwright-kit.mjs --json || node "$HOME/.agents/skills/playwright-kit/scripts/check-playwright-kit.mjs" --json || node "%USERPROFILE%/.agents/skills/playwright-kit/scripts/check-playwright-kit.mjs" --json || node .claude/skills/playwright-kit/scripts/check-playwright-kit.mjs --json || node .cursor/skills/playwright-kit/scripts/check-playwright-kit.mjs --json
+node .agents/skills/playwright-kit/scripts/check-playwright-kit.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/playwright-kit/scripts/check-playwright-kit.mjs`, `.claude/skills/playwright-kit/scripts/check-playwright-kit.mjs`, `.cursor/skills/playwright-kit/scripts/check-playwright-kit.mjs` and global `-g` installs at `~/.agents/skills/playwright-kit/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/playwright-kit/scripts/check-playwright-kit.mjs --json` or `node .cursor/skills/playwright-kit/scripts/check-playwright-kit.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-playwright-kit.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
