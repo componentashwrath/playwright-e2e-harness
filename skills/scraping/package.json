@@ -1,12 +1,10 @@
 {
-  "name": "scraping-skill-tools",
-  "version": "2.2.3",
+  "name": "@componentashwrath/scraping-check",
+  "version": "2.4.0",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "scripts": {
-    "check": "node scripts/check-scraping.mjs --json",
-    "check:strict": "node scripts/check-scraping.mjs --strict",
-    "check:schema": "node scripts/check-scraping.mjs --schema"
+  "dependencies": {
+    "@tsconfig/strictest": "^2.0.5"
   }
 }
