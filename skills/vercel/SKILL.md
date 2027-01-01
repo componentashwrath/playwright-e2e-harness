@@ -11,6 +11,16 @@ metadata:
 
 Production Vercel deployment architecture covering `@vercel/functions` background `waitUntil` tasks, explicit `Vercel-CDN-Cache-Control` policies, regional function timeouts, and signed webhook handlers.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-vercel.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/vercel/scripts/check-vercel.mjs --json || node "$HOME/.agents/skills/vercel/scripts/check-vercel.mjs" --json || node "%USERPROFILE%/.agents/skills/vercel/scripts/check-vercel.mjs" --json || node .claude/skills/vercel/scripts/check-vercel.mjs --json || node .cursor/skills/vercel/scripts/check-vercel.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/vercel/scripts/check-vercel.mjs`, `.claude/skills/vercel/scripts/check-vercel.mjs`, `.cursor/skills/vercel/scripts/check-vercel.mjs` and global `-g` installs at `~/.agents/skills/vercel/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Separating browser caching from edge CDN caching with `Vercel-CDN-Cache-Control` and `stale-while-revalidate`
 - Hardening Vercel API routes and webhooks with Web Crypto HMAC verification and `x-vercel-id` request correlation
 - Structuring `vercel.json` security headers, immutable asset rules, cron schedules, and environment-scoped variables
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-vercel.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/vercel/scripts/check-vercel.mjs --json || node .claude/skills/vercel/scripts/check-vercel.mjs --json || node .cursor/skills/vercel/scripts/check-vercel.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/vercel/scripts/check-vercel.mjs`, `.claude/skills/vercel/scripts/check-vercel.mjs`, or `.cursor/skills/vercel/scripts/check-vercel.mjs`.)*
 
 ## Architecture & Implementation Rules
 

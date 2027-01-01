@@ -11,6 +11,16 @@ metadata:
 
 Production web scraping and structured data extraction enforcing `robots.txt` compliance, per-host politeness throttling, conditional `If-None-Match` caching, bounded payload caps, and resilient HTML/JSON-LD parsing.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-scraping.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/scraping/scripts/check-scraping.mjs --json || node "$HOME/.agents/skills/scraping/scripts/check-scraping.mjs" --json || node "%USERPROFILE%/.agents/skills/scraping/scripts/check-scraping.mjs" --json || node .claude/skills/scraping/scripts/check-scraping.mjs --json || node .cursor/skills/scraping/scripts/check-scraping.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/scraping/scripts/check-scraping.mjs`, `.claude/skills/scraping/scripts/check-scraping.mjs`, `.cursor/skills/scraping/scripts/check-scraping.mjs` and global `-g` installs at `~/.agents/skills/scraping/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Extracting structured metadata cleanly from JSON-LD `<script type="application/ld+json">` and semantic HTML
 - Reducing bandwidth and repeat server load using conditional `ETag`/`If-None-Match` caching and URL canonicalization
 - Hardening ingestion pipelines against oversized responses, redirect loops, encoding errors, and layout drift
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-scraping.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/scraping/scripts/check-scraping.mjs --json || node .claude/skills/scraping/scripts/check-scraping.mjs --json || node .cursor/skills/scraping/scripts/check-scraping.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/scraping/scripts/check-scraping.mjs`, `.claude/skills/scraping/scripts/check-scraping.mjs`, or `.cursor/skills/scraping/scripts/check-scraping.mjs`.)*
 
 ## Architecture & Implementation Rules
 

@@ -11,6 +11,16 @@ metadata:
 
 Production Cypress E2E testing using cached `cy.session()` authentication, deterministic `cy.intercept()` request aliases, resilient `data-cy` selectors, and retryable assertions with zero static sleeps.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-cypress.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/cypress/scripts/check-cypress.mjs --json || node "$HOME/.agents/skills/cypress/scripts/check-cypress.mjs" --json || node "%USERPROFILE%/.agents/skills/cypress/scripts/check-cypress.mjs" --json || node .claude/skills/cypress/scripts/check-cypress.mjs --json || node .cursor/skills/cypress/scripts/check-cypress.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/cypress/scripts/check-cypress.mjs`, `.claude/skills/cypress/scripts/check-cypress.mjs`, `.cursor/skills/cypress/scripts/check-cypress.mjs` and global `-g` installs at `~/.agents/skills/cypress/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Accelerating authenticated suites via `cy.session()` with explicit `validate` health checks
 - Structuring resilient `data-cy` selector conventions and typed custom commands in `cypress/support/commands.ts`
 - Asserting exact outbound API request payloads and error-state UI recovery deterministically in CI
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-cypress.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/cypress/scripts/check-cypress.mjs --json || node .claude/skills/cypress/scripts/check-cypress.mjs --json || node .cursor/skills/cypress/scripts/check-cypress.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/cypress/scripts/check-cypress.mjs`, `.claude/skills/cypress/scripts/check-cypress.mjs`, or `.cursor/skills/cypress/scripts/check-cypress.mjs`.)*
 
 ## Architecture & Implementation Rules
 
