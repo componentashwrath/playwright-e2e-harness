@@ -8,8 +8,5 @@
     "check": "node scripts/check-tdd.mjs --json",
     "check:strict": "node scripts/check-tdd.mjs --strict",
     "check:schema": "node scripts/check-tdd.mjs --schema"
-  },
-  "dependencies": {
-    "minimist": "^1.2.8"
   }
 }

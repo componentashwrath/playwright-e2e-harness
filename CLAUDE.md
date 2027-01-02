@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository provides 8 domain-specific Agent Skills (`tdd`, `systematic-debugging`, `testing`, `cypress`, `jest`, `git`, `commit`, `documentation`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
+This repository provides 10 domain-specific Agent Skills (`playwright`, `playwright-kit`, `javascript`, `testing`, `tdd`, `systematic-debugging`, `cypress`, `jest`, `git`, `commit`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
 
 ## Repository Structure
 
@@ -16,11 +16,11 @@ This repository provides 8 domain-specific Agent Skills (`tdd`, `systematic-debu
 Before editing or reviewing code in a workspace where these skills are installed, run the bundled diagnostic inspector to capture the current workspace baseline:
 
 ```console
-node .agents/skills/tdd/scripts/check-tdd.mjs --json
+node .agents/skills/playwright/scripts/check-playwright.mjs --json
 ```
 
 When working directly inside this repository clone, run:
 
 ```console
-node skills/tdd/scripts/check-tdd.mjs --json
+node skills/playwright/scripts/check-playwright.mjs --json
 ```

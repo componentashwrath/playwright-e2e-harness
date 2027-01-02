@@ -1,16 +1,15 @@
 #!/usr/bin/env node
 // check-javascript.mjs — Bespoke workspace & architecture diagnostic inspector for `javascript` (JavaScript)
 // Stack: ECMAScript 2025 / Native ESM, AbortSignal.any, Async Generators & Structured Cloning
-// Repository Baseline Suite: componentashwrath/playwright-e2e-harness (edition 403b8f265c2e)
+// Repository Baseline Suite: componentashwrath/playwright-tdd-debugging-skills (edition 54cdced078ed)
 import fs from 'node:fs';
 import path from 'node:path';
-import minimist from 'minimist';
 
 const SKILL_SLUG = "javascript";
 const SKILL_TITLE = "JavaScript";
 const STACK_LABEL = "ECMAScript 2025 / Native ESM, AbortSignal.any, Async Generators & Structured Cloning";
 const SCRIPT_NAME = "check-javascript.mjs";
-const REPO_BASELINE_SUITE = "componentashwrath/playwright-e2e-harness#javascript@403b8f265c2e";
+const REPO_BASELINE_SUITE = "componentashwrath/playwright-tdd-debugging-skills#javascript@54cdced078ed";
 const REFERENCE_TARGET_FILE = "src/lib/batchFetcher.mjs";
 const MAX_READ_BYTES = 256 * 1024;
 const SKIP_DIRS = new Set(['node_modules', '.git', 'target', '.venv', 'venv', 'dist', 'build', '.next']);
@@ -26,14 +25,28 @@ const ERROR_CAUSE_CHAINING_AND_THROW_IF_ABORTED_RE = /\{\s*cause\s*\}[\s\S]*?\bc
 const NO_VAR_OR_COMMON_JS_REQUIRE_IN_ESM_HYGIENE_ANTI_RE = /\bvar\s+[a-zA-Z_$]|\brequire\s*\(\s*['\"]/;
 
 function parseArgs(argv) {
-  const parsed = minimist(argv, { boolean: ['json', 'strict', 'schema'], string: ['cwd'] });
-  const rawCwd = parsed.cwd || (Array.isArray(parsed._) && parsed._[0]) || process.cwd();
-  return {
-    json: Boolean(parsed.json),
-    strict: Boolean(parsed.strict),
-    schema: Boolean(parsed.schema),
-    cwd: path.resolve(String(rawCwd)),
-  };
+  let json = false;
+  let strict = false;
+  let schema = false;
+  let cwd = process.cwd();
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--json') {
+      json = true;
+    } else if (arg === '--strict') {
+      strict = true;
+    } else if (arg === '--schema') {
+      schema = true;
+    } else if (arg === '--cwd' && i + 1 < argv.length) {
+      cwd = path.resolve(argv[i + 1]);
+      i += 1;
+    } else if (arg.startsWith('--cwd=')) {
+      cwd = path.resolve(arg.slice('--cwd='.length));
+    } else if (!arg.startsWith('-')) {
+      cwd = path.resolve(arg);
+    }
+  }
+  return { json, strict, schema, cwd };
 }
 
 function resolveWorkspaceRoot(inputDir) {

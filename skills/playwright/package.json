@@ -8,8 +8,5 @@
     "check": "node scripts/check-playwright.mjs --json",
     "check:strict": "node scripts/check-playwright.mjs --strict",
     "check:schema": "node scripts/check-playwright.mjs --schema"
-  },
-  "dependencies": {
-    "minimist": "^1.2.8"
   }
 }

@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (tdd, systematic-debugging, testing, cypress, jest).",
+  "description": "Production AI coding agent skills and workspace verification rules (playwright, playwright-kit, javascript, testing, tdd).",
   "scripts": {
-    "check": "node skills/tdd/scripts/check-tdd.mjs --json",
-    "check:strict": "node skills/tdd/scripts/check-tdd.mjs --strict",
-    "test": "node skills/tdd/scripts/check-tdd.mjs --json"
+    "check": "node skills/playwright/scripts/check-playwright.mjs --json",
+    "check:strict": "node skills/playwright/scripts/check-playwright.mjs --strict",
+    "test": "node skills/playwright/scripts/check-playwright.mjs --json"
   }
 }
