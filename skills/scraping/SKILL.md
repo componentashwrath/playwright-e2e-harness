@@ -123,27 +123,27 @@ def fetch_and_extract(url: str, *, robots: robotparser.RobotFileParser, user_age
 
 ## Scraping Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Scraping modules, use the bundled read-only workspace inspector to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and Scraping architectural gates (`robotsTxtCheckAndCrawlDelay`, `boundedResponseBytesAndSchemeFilter`, `conditionalEtagAnd304Handling`, `noUnboundedRespReadOrVerifyFalseHygiene`) before modifying files:
+When implementing, refactoring, or auditing Scraping modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and Scraping architectural gates (`robotsTxtCheckAndCrawlDelay`, `boundedResponseBytesAndSchemeFilter`, `conditionalEtagAnd304Handling`, `noUnboundedRespReadOrVerifyFalseHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/scraping/scripts/check-scraping.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/scraping` or `.claude/skills/scraping`, run the corresponding `scripts/check-scraping.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/scraping`, `.claude/skills/scraping`, `.windsurf/skills/scraping`, or `skills/scraping`, replace `.agents/skills/scraping` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`scrapingPolitePyprojectReady`, `targetFilesFound`, `robotsTxtCheckAndCrawlDelay`, `boundedResponseBytesAndSchemeFilter`, `conditionalEtagAnd304Handling`, `noUnboundedRespReadOrVerifyFalseHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`scrapingPolitePyprojectReady`, `targetFilesFound`, `robotsTxtCheckAndCrawlDelay`, `boundedResponseBytesAndSchemeFilter`, `conditionalEtagAnd304Handling`, `noUnboundedRespReadOrVerifyFalseHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `scrapingPolitePyprojectReady`, `targetFilesFound`, `robotsTxtCheckAndCrawlDelay`, `boundedResponseBytesAndSchemeFilter`, `conditionalEtagAnd304Handling`, or `noUnboundedRespReadOrVerifyFalseHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Scraping manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Verify target `robots.txt` policies, per-origin rate limits, payload size caps, and structured JSON-LD availability before writing extraction logic. Run `node .agents/skills/scraping/scripts/check-scraping.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/scraping/scripts/check-scraping.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Verify target `robots.txt` policies, per-origin rate limits, payload size caps, and structured JSON-LD availability before writing extraction logic.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/scraping/scripts/check-scraping.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/scraping/scripts/check-scraping.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

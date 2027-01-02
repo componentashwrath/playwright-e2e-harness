@@ -103,27 +103,27 @@ describe("Workspace subscription upgrade", () => {
 
 ## Cypress Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Cypress modules, use the bundled read-only workspace inspector to inspect `cypress.config.ts`, `package.json`, `tsconfig.json`, target `*.cy.ts, *.cy.js, *.ts` files, and Cypress architectural gates (`cySessionWithValidateCallback`, `cyInterceptAliasesAndAliasWait`, `stableDataCyAttributeSelectors`, `noNumericCyWaitMillisecondsHygiene`) before modifying files:
+When implementing, refactoring, or auditing Cypress modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `cypress.config.ts`, `package.json`, `tsconfig.json`, target `*.cy.ts, *.cy.js, *.ts` files, and Cypress architectural gates (`cySessionWithValidateCallback`, `cyInterceptAliasesAndAliasWait`, `stableDataCyAttributeSelectors`, `noNumericCyWaitMillisecondsHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/cypress/scripts/check-cypress.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/cypress` or `.claude/skills/cypress`, run the corresponding `scripts/check-cypress.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/cypress`, `.claude/skills/cypress`, `.windsurf/skills/cypress`, or `skills/cypress`, replace `.agents/skills/cypress` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`cypressConfigAndPkgReady`, `targetFilesFound`, `cySessionWithValidateCallback`, `cyInterceptAliasesAndAliasWait`, `stableDataCyAttributeSelectors`, `noNumericCyWaitMillisecondsHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`cypressConfigAndPkgReady`, `targetFilesFound`, `cySessionWithValidateCallback`, `cyInterceptAliasesAndAliasWait`, `stableDataCyAttributeSelectors`, `noNumericCyWaitMillisecondsHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `cypressConfigAndPkgReady`, `targetFilesFound`, `cySessionWithValidateCallback`, `cyInterceptAliasesAndAliasWait`, `stableDataCyAttributeSelectors`, or `noNumericCyWaitMillisecondsHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Cypress manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Review `cypress.config.ts`, `cy.session` auth helpers, `cy.intercept` alias registrations, and `data-cy` coverage before editing Cypress specs. Run `node .agents/skills/cypress/scripts/check-cypress.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/cypress/scripts/check-cypress.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Review `cypress.config.ts`, `cy.session` auth helpers, `cy.intercept` alias registrations, and `data-cy` coverage before editing Cypress specs.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/cypress/scripts/check-cypress.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/cypress/scripts/check-cypress.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

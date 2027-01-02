@@ -123,27 +123,27 @@ export function CatalogFilterBar({ query, onQueryChange, inputRef }: CatalogFilt
 
 ## React Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing React modules, use the bundled read-only workspace inspector to inspect `package.json`, `tsconfig.json`, target `*.tsx, *.ts` files, and React architectural gates (`concurrentHooksAndReducerState`, `abortControllerEffectCleanup`, `accessibleUseIdAndAriaLiveStatus`, `noUntypedAnyPropsOrMissingEffectCleanupHygiene`) before modifying files:
+When implementing, refactoring, or auditing React modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `package.json`, `tsconfig.json`, target `*.tsx, *.ts` files, and React architectural gates (`concurrentHooksAndReducerState`, `abortControllerEffectCleanup`, `accessibleUseIdAndAriaLiveStatus`, `noUntypedAnyPropsOrMissingEffectCleanupHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/react/scripts/check-react.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/react` or `.claude/skills/react`, run the corresponding `scripts/check-react.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/react`, `.claude/skills/react`, `.windsurf/skills/react`, or `skills/react`, replace `.agents/skills/react` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`react19TsConfigReady`, `targetFilesFound`, `concurrentHooksAndReducerState`, `abortControllerEffectCleanup`, `accessibleUseIdAndAriaLiveStatus`, `noUntypedAnyPropsOrMissingEffectCleanupHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`react19TsConfigReady`, `targetFilesFound`, `concurrentHooksAndReducerState`, `abortControllerEffectCleanup`, `accessibleUseIdAndAriaLiveStatus`, `noUntypedAnyPropsOrMissingEffectCleanupHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `react19TsConfigReady`, `targetFilesFound`, `concurrentHooksAndReducerState`, `abortControllerEffectCleanup`, `accessibleUseIdAndAriaLiveStatus`, or `noUntypedAnyPropsOrMissingEffectCleanupHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved React manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect component state ownership, render purity, concurrent transition boundaries, and effect teardown hooks before editing React trees. Run `node .agents/skills/react/scripts/check-react.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/react/scripts/check-react.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect component state ownership, render purity, concurrent transition boundaries, and effect teardown hooks before editing React trees.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/react/scripts/check-react.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/react/scripts/check-react.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

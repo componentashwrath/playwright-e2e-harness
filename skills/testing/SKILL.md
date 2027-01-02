@@ -186,27 +186,27 @@ if __name__ == "__main__":
 
 ## Testing Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Testing modules, use the bundled read-only workspace inspector to inspect `pyproject.toml`, `pytest.ini`, `conftest.py`, target `*.py` files, and Testing architectural gates (`injectedClockDeterminism`, `parameterizedSubTestConservationMatrix`, `exactBoundaryAndNegativeAssertRaises`, `noWallClockTimeSleepInUnitTestsHygiene`) before modifying files:
+When implementing, refactoring, or auditing Testing modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `pyproject.toml`, `pytest.ini`, `conftest.py`, target `*.py` files, and Testing architectural gates (`injectedClockDeterminism`, `parameterizedSubTestConservationMatrix`, `exactBoundaryAndNegativeAssertRaises`, `noWallClockTimeSleepInUnitTestsHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/testing/scripts/check-testing.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/testing` or `.claude/skills/testing`, run the corresponding `scripts/check-testing.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/testing`, `.claude/skills/testing`, `.windsurf/skills/testing`, or `skills/testing`, replace `.agents/skills/testing` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`testingPyprojectReady`, `targetFilesFound`, `injectedClockDeterminism`, `parameterizedSubTestConservationMatrix`, `exactBoundaryAndNegativeAssertRaises`, `noWallClockTimeSleepInUnitTestsHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`testingPyprojectReady`, `targetFilesFound`, `injectedClockDeterminism`, `parameterizedSubTestConservationMatrix`, `exactBoundaryAndNegativeAssertRaises`, `noWallClockTimeSleepInUnitTestsHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `testingPyprojectReady`, `targetFilesFound`, `injectedClockDeterminism`, `parameterizedSubTestConservationMatrix`, `exactBoundaryAndNegativeAssertRaises`, or `noWallClockTimeSleepInUnitTestsHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Testing manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect existing test harnesses, clock/network injection seams, fixture isolation patterns, and coverage gaps before writing or editing tests. Run `node .agents/skills/testing/scripts/check-testing.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/testing/scripts/check-testing.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect existing test harnesses, clock/network injection seams, fixture isolation patterns, and coverage gaps before writing or editing tests.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/testing/scripts/check-testing.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/testing/scripts/check-testing.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
