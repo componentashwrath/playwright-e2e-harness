@@ -1,6 +1,6 @@
 ---
 name: testing
-description: "Production software testing discipline emphasizing deterministic clocks and seeds, narrow behavioral contracts, boundary and invariant assertions, fast hermetic unit suites, and flake-free integration tests (run `node .agents/skills/testing/scripts/check-testing.mjs --json` first to inspect workspace baseline)"
+description: "Production software testing discipline emphasizing deterministic clocks and seeds, narrow behavioral contracts, boundary and invariant assertions, fast hermetic unit suites, and flake-free integration tests."
 license: MIT
 metadata:
   category: "Software Architecture & Quality"
@@ -11,15 +11,19 @@ metadata:
 
 Production software testing discipline emphasizing deterministic clocks and seeds, narrow behavioral contracts, boundary and invariant assertions, fast hermetic unit suites, and flake-free integration tests.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-testing.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add componentashwrath/playwright-e2e-harness@testing -y && node .agents/skills/testing/scripts/check-testing.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/testing/scripts/check-testing.mjs`, `.cursor/skills/testing/scripts/check-testing.mjs`, or `.claude/skills/testing/scripts/check-testing.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/testing/scripts/check-testing.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/testing/scripts/check-testing.mjs --json` or `node .cursor/skills/testing/scripts/check-testing.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-testing.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

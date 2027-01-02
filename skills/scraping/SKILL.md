@@ -1,6 +1,6 @@
 ---
 name: scraping
-description: "Production web scraping and structured data extraction enforcing `robots.txt` compliance, per-host politeness throttling, conditional `If-None-Match` caching, bounded payload caps, and resilient HTML/JSON-LD parsing (run `node .agents/skills/scraping/scripts/check-scraping.mjs --json` first to inspect workspace baseline)"
+description: "Production web scraping and structured data extraction enforcing `robots.txt` compliance, per-host politeness throttling, conditional `If-None-Match` caching, bounded payload caps, and resilient HTML/JSON-LD parsing."
 license: MIT
 metadata:
   category: "Browser E2E & Automation"
@@ -11,15 +11,19 @@ metadata:
 
 Production web scraping and structured data extraction enforcing `robots.txt` compliance, per-host politeness throttling, conditional `If-None-Match` caching, bounded payload caps, and resilient HTML/JSON-LD parsing.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-scraping.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add componentashwrath/playwright-e2e-harness@scraping -y && node .agents/skills/scraping/scripts/check-scraping.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/scraping/scripts/check-scraping.mjs`, `.cursor/skills/scraping/scripts/check-scraping.mjs`, or `.claude/skills/scraping/scripts/check-scraping.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/scraping/scripts/check-scraping.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/scraping/scripts/check-scraping.mjs --json` or `node .cursor/skills/scraping/scripts/check-scraping.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-scraping.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
