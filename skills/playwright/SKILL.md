@@ -1,6 +1,6 @@
 ---
 name: playwright
-description: "Production Playwright end-to-end testing using isolated `test.extend` fixtures, accessible role/label locators, deterministic `page.route` network mocking, web-first assertions, and zero-flake CI traces."
+description: "Production Playwright end-to-end testing using isolated `test.extend` fixtures, accessible role/label locators, deterministic `page.route` network mocking, web-first assertions, and zero-flake CI traces. Includes bundled read-only workspace baseline inspector (`node .agents/skills/playwright/scripts/check-playwright.mjs --json`)."
 license: MIT
 metadata:
   category: "Browser E2E & Automation"
@@ -11,7 +11,7 @@ metadata:
 
 Production Playwright end-to-end testing using isolated `test.extend` fixtures, accessible role/label locators, deterministic `page.route` network mocking, web-first assertions, and zero-flake CI traces.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add componentashwrath/playwright-e2e-harness@playwright -y && node .agents/skills/playwright/scripts/check-playwright.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/playwright/scripts/check-playwright.mjs`, `.cursor/skills/playwright/scripts/check-playwright.mjs`, or `.claude/skills/playwright/scripts/check-playwright.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/playwright/scripts/check-playwright.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/playwright/scripts/check-playwright.mjs --json` (or `node .cursor/skills/playwright/scripts/check-playwright.mjs --json` / `node .claude/skills/playwright/scripts/check-playwright.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/playwright/scripts/check-playwright.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

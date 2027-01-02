@@ -1,6 +1,6 @@
 ---
 name: vercel
-description: "Production Vercel deployment architecture covering `@vercel/functions` background `waitUntil` tasks, explicit `Vercel-CDN-Cache-Control` policies, regional function timeouts, and signed webhook handlers."
+description: "Production Vercel deployment architecture covering `@vercel/functions` background `waitUntil` tasks, explicit `Vercel-CDN-Cache-Control` policies, regional function timeouts, and signed webhook handlers. Includes bundled read-only workspace baseline inspector (`node .agents/skills/vercel/scripts/check-vercel.mjs --json`)."
 license: MIT
 metadata:
   category: "Frontend Hosting & Platforms"
@@ -11,7 +11,7 @@ metadata:
 
 Production Vercel deployment architecture covering `@vercel/functions` background `waitUntil` tasks, explicit `Vercel-CDN-Cache-Control` policies, regional function timeouts, and signed webhook handlers.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add componentashwrath/playwright-e2e-harness@vercel -y && node .agents/skills/vercel/scripts/check-vercel.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/vercel/scripts/check-vercel.mjs`, `.cursor/skills/vercel/scripts/check-vercel.mjs`, or `.claude/skills/vercel/scripts/check-vercel.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/vercel/scripts/check-vercel.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/vercel/scripts/check-vercel.mjs --json` (or `node .cursor/skills/vercel/scripts/check-vercel.mjs --json` / `node .claude/skills/vercel/scripts/check-vercel.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/vercel/scripts/check-vercel.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
