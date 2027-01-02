@@ -8,8 +8,5 @@
     "check": "node scripts/check-commit.mjs --json",
     "check:strict": "node scripts/check-commit.mjs --strict",
     "check:schema": "node scripts/check-commit.mjs --schema"
-  },
-  "dependencies": {
-    "minimist": "^1.2.8"
   }
 }
