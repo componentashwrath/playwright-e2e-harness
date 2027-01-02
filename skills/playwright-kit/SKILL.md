@@ -1,6 +1,6 @@
 ---
 name: playwright-kit
-description: "Production Playwright E2E testing kit implementing custom `test.extend` authenticated fixtures, accessibility role-first locators, deterministic `page.route` interception, and flake-free assertions."
+description: "Production Playwright E2E testing kit implementing custom `test.extend` authenticated fixtures, accessibility role-first locators, deterministic `page.route` interception, and flake-free assertions (run `node .agents/skills/playwright-kit/scripts/check-playwright-kit.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Browser Automation & E2E Testing"

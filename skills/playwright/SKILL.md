@@ -1,6 +1,6 @@
 ---
 name: playwright
-description: "Production Playwright end-to-end testing using isolated `test.extend` fixtures, accessible role/label locators, deterministic `page.route` network mocking, web-first assertions, and zero-flake CI traces."
+description: "Production Playwright end-to-end testing using isolated `test.extend` fixtures, accessible role/label locators, deterministic `page.route` network mocking, web-first assertions, and zero-flake CI traces (run `node .agents/skills/playwright/scripts/check-playwright.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Browser E2E & Automation"

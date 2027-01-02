@@ -1,6 +1,6 @@
 ---
 name: cypress
-description: "Production Cypress E2E testing using cached `cy.session()` authentication, deterministic `cy.intercept()` request aliases, resilient `data-cy` selectors, and retryable assertions with zero static sleeps."
+description: "Production Cypress E2E testing using cached `cy.session()` authentication, deterministic `cy.intercept()` request aliases, resilient `data-cy` selectors, and retryable assertions with zero static sleeps (run `node .agents/skills/cypress/scripts/check-cypress.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Browser E2E & Automation"

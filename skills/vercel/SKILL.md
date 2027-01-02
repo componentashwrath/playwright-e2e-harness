@@ -1,6 +1,6 @@
 ---
 name: vercel
-description: "Production Vercel deployment architecture covering `@vercel/functions` background `waitUntil` tasks, explicit `Vercel-CDN-Cache-Control` policies, regional function timeouts, and signed webhook handlers."
+description: "Production Vercel deployment architecture covering `@vercel/functions` background `waitUntil` tasks, explicit `Vercel-CDN-Cache-Control` policies, regional function timeouts, and signed webhook handlers (run `node .agents/skills/vercel/scripts/check-vercel.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Frontend Hosting & Platforms"

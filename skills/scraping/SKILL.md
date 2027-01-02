@@ -1,6 +1,6 @@
 ---
 name: scraping
-description: "Production web scraping and structured data extraction enforcing `robots.txt` compliance, per-host politeness throttling, conditional `If-None-Match` caching, bounded payload caps, and resilient HTML/JSON-LD parsing."
+description: "Production web scraping and structured data extraction enforcing `robots.txt` compliance, per-host politeness throttling, conditional `If-None-Match` caching, bounded payload caps, and resilient HTML/JSON-LD parsing (run `node .agents/skills/scraping/scripts/check-scraping.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Browser E2E & Automation"

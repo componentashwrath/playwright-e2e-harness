@@ -1,6 +1,6 @@
 ---
 name: react
-description: "Production React 19 component engineering using concurrent transitions, deferred filter values, discriminated reducer state, abort-safe data effects, ref-as-prop composition, and accessible live regions."
+description: "Production React 19 component engineering using concurrent transitions, deferred filter values, discriminated reducer state, abort-safe data effects, ref-as-prop composition, and accessible live regions (run `node .agents/skills/react/scripts/check-react.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Frontend Frameworks"

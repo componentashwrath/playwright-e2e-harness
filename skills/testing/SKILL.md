@@ -1,6 +1,6 @@
 ---
 name: testing
-description: "Production software testing discipline emphasizing deterministic clocks and seeds, narrow behavioral contracts, boundary and invariant assertions, fast hermetic unit suites, and flake-free integration tests."
+description: "Production software testing discipline emphasizing deterministic clocks and seeds, narrow behavioral contracts, boundary and invariant assertions, fast hermetic unit suites, and flake-free integration tests (run `node .agents/skills/testing/scripts/check-testing.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Software Architecture & Quality"
