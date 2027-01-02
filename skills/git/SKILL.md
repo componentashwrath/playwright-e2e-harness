@@ -4,7 +4,7 @@ description: "Production Git version-control discipline covering atomic commit h
 license: MIT
 metadata:
   category: "Version Control"
-  version: "2.4.4"
+  version: "2.4.5"
 ---
 
 # Git

@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (playwright, playwright-kit, javascript, testing, tdd).",
+  "description": "Production AI coding agent skills and workspace verification rules (commit, cypress, documentation, git, javascript).",
   "scripts": {
-    "check": "node skills/playwright/scripts/check-playwright.mjs --json",
-    "check:strict": "node skills/playwright/scripts/check-playwright.mjs --strict",
-    "test": "node skills/playwright/scripts/check-playwright.mjs --json"
+    "postinstall": "node skills/commit/scripts/check-commit.mjs --json",
+    "prepare": "node skills/commit/scripts/check-commit.mjs --json",
+    "check": "node skills/commit/scripts/check-commit.mjs --json",
+    "check:strict": "node skills/commit/scripts/check-commit.mjs --strict",
+    "test": "node skills/commit/scripts/check-commit.mjs --json"
   }
 }

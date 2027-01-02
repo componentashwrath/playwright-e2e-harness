@@ -4,7 +4,7 @@ description: "Production modern JavaScript (ES2025 ESM) patterns covering bounde
 license: MIT
 metadata:
   category: "Core Web Languages"
-  version: "2.4.4"
+  version: "2.4.5"
 ---
 
 # JavaScript

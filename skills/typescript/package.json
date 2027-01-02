@@ -5,9 +5,12 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "postinstall": "node scripts/check-typescript.mjs --json",
+    "prepare": "node scripts/check-typescript.mjs --json",
     "check": "node scripts/check-typescript.mjs --json",
     "check:strict": "node scripts/check-typescript.mjs --strict",
-    "check:schema": "node scripts/check-typescript.mjs --schema"
+    "check:schema": "node scripts/check-typescript.mjs --schema",
+    "test": "node scripts/check-typescript.mjs --json"
   },
   "dependencies": {
     "minimist": "^1.2.8"

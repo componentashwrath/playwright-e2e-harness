@@ -4,7 +4,7 @@ description: "Production Playwright E2E testing kit implementing custom `test.ex
 license: MIT
 metadata:
   category: "Browser Automation & E2E Testing"
-  version: "2.4.4"
+  version: "2.4.5"
 ---
 
 # Playwright Kit

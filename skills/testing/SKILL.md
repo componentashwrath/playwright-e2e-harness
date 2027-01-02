@@ -4,7 +4,7 @@ description: "Production software testing discipline emphasizing deterministic c
 license: MIT
 metadata:
   category: "Software Architecture & Quality"
-  version: "2.4.4"
+  version: "2.4.5"
 ---
 
 # Testing

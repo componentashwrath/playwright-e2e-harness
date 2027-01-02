@@ -5,9 +5,12 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "postinstall": "node scripts/check-jest.mjs --json",
+    "prepare": "node scripts/check-jest.mjs --json",
     "check": "node scripts/check-jest.mjs --json",
     "check:strict": "node scripts/check-jest.mjs --strict",
-    "check:schema": "node scripts/check-jest.mjs --schema"
+    "check:schema": "node scripts/check-jest.mjs --schema",
+    "test": "node scripts/check-jest.mjs --json"
   },
   "dependencies": {
     "minimist": "^1.2.8"

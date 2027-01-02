@@ -4,7 +4,7 @@ description: "Systematic root-cause debugging methodology combining evidence-fir
 license: MIT
 metadata:
   category: "Software Architecture & Quality"
-  version: "2.4.4"
+  version: "2.4.5"
 ---
 
 # Debugging

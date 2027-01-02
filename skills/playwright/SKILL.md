@@ -4,7 +4,7 @@ description: "Production Playwright end-to-end testing using isolated `test.exte
 license: MIT
 metadata:
   category: "Browser E2E & Automation"
-  version: "2.4.4"
+  version: "2.4.5"
 ---
 
 # Playwright

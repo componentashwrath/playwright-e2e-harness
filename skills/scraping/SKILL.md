@@ -4,22 +4,22 @@ description: "Production web scraping and structured data extraction enforcing `
 license: MIT
 metadata:
   category: "Browser E2E & Automation"
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # Scraping
 
 Production web scraping and structured data extraction enforcing `robots.txt` compliance, per-host politeness throttling, conditional `If-None-Match` caching, bounded payload caps, and resilient HTML/JSON-LD parsing.
 
-## Quick Start & Implementation Workflow
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-scraping.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
-npx -y skills add componentashwrath/playwright-e2e-harness@scraping -y && node .agents/skills/scraping/scripts/check-scraping.mjs --json
+node .agents/skills/scraping/scripts/check-scraping.mjs --json
 ```
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/scraping/scripts/check-scraping.mjs --json` (or `node .cursor/skills/scraping/scripts/check-scraping.mjs --json` / `node .claude/skills/scraping/scripts/check-scraping.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/scraping/scripts/check-scraping.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/scraping`, `~/.claude/skills/scraping`, `.cursor/skills/scraping/scripts/check-scraping.mjs`, or `.claude/skills/scraping/scripts/check-scraping.mjs`, execute `node "<skill-folder-path>/scripts/check-scraping.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
 2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
 3. **Post-Edit Verification**: Run `node .agents/skills/scraping/scripts/check-scraping.mjs --strict` to verify all baseline gates pass before finalizing.
 
