@@ -4,7 +4,7 @@ description: "Production Cypress E2E testing using cached `cy.session()` authent
 license: MIT
 metadata:
   category: "Browser E2E & Automation"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Cypress

@@ -4,7 +4,7 @@ description: "Production React 19 component engineering using concurrent transit
 license: MIT
 metadata:
   category: "Frontend Frameworks"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # React

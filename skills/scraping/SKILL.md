@@ -4,7 +4,7 @@ description: "Production web scraping and structured data extraction enforcing `
 license: MIT
 metadata:
   category: "Browser E2E & Automation"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Scraping
