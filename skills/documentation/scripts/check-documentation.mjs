@@ -4,6 +4,7 @@
 // Repository Baseline Suite: componentashwrath/playwright-tdd-debugging-skills (edition 085aa19e11bc)
 import fs from 'node:fs';
 import path from 'node:path';
+import minimist from 'minimist';
 
 const SKILL_SLUG = "documentation";
 const SKILL_TITLE = "Docs";
@@ -25,28 +26,14 @@ const FAILURE_MODES_TABLE_AND_RELATIVE_LINKS_RE = /##\s+Failure\s+Modes\s+&\s+Re
 const NO_DRAFT_TBD_PLACEHOLDERS_IN_PUBLISHED_DOCS_HYGIENE_ANTI_RE = /\b(?:TBD|WIP|DRAFT)\s*:/;
 
 function parseArgs(argv) {
-  let json = false;
-  let strict = false;
-  let schema = false;
-  let cwd = process.cwd();
-  for (let i = 0; i < argv.length; i += 1) {
-    const arg = argv[i];
-    if (arg === '--json') {
-      json = true;
-    } else if (arg === '--strict') {
-      strict = true;
-    } else if (arg === '--schema') {
-      schema = true;
-    } else if (arg === '--cwd' && i + 1 < argv.length) {
-      cwd = path.resolve(argv[i + 1]);
-      i += 1;
-    } else if (arg.startsWith('--cwd=')) {
-      cwd = path.resolve(arg.slice('--cwd='.length));
-    } else if (!arg.startsWith('-')) {
-      cwd = path.resolve(arg);
-    }
-  }
-  return { json, strict, schema, cwd };
+  const parsed = minimist(argv, { boolean: ['json', 'strict', 'schema'], string: ['cwd'] });
+  const rawCwd = parsed.cwd || (Array.isArray(parsed._) && parsed._[0]) || process.cwd();
+  return {
+    json: Boolean(parsed.json),
+    strict: Boolean(parsed.strict),
+    schema: Boolean(parsed.schema),
+    cwd: path.resolve(String(rawCwd)),
+  };
 }
 
 function resolveWorkspaceRoot(inputDir) {
