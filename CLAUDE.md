@@ -1,8 +1,8 @@
-# Playwright E2e Harness — Agent & Contributor Guide
+# Playwright Tdd Debugging Skills — Agent & Contributor Guide
 
 ## Overview
 
-This repository provides 9 domain-specific Agent Skills (`playwright`, `playwright-kit`, `cypress`, `testing`, `scraping`, `javascript`, `react`, `vercel`, `typescript`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
+This repository provides 8 domain-specific Agent Skills (`tdd`, `systematic-debugging`, `testing`, `cypress`, `jest`, `git`, `commit`, `documentation`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
 
 ## Repository Structure
 
@@ -16,11 +16,11 @@ This repository provides 9 domain-specific Agent Skills (`playwright`, `playwrig
 Before editing or reviewing code in a workspace where these skills are installed, run the bundled diagnostic inspector to capture the current workspace baseline:
 
 ```console
-node .agents/skills/playwright/scripts/check-playwright.mjs --json
+node .agents/skills/tdd/scripts/check-tdd.mjs --json
 ```
 
 When working directly inside this repository clone, run:
 
 ```console
-node skills/playwright/scripts/check-playwright.mjs --json
+node skills/tdd/scripts/check-tdd.mjs --json
 ```

@@ -1,48 +1,48 @@
-# Playwright E2e Harness
+# Playwright Tdd Debugging Skills
 
-[![Skills Registry](https://img.shields.io/badge/Skills_Registry-componentashwrath%2Fplaywright-e2e-harness-0A66C2?logo=github)](https://skills.sh/componentashwrath/playwright-e2e-harness)
-[![Agent Skills Spec](https://img.shields.io/badge/Agent_Skills-v1.12-blue)](https://skills.sh/componentashwrath/playwright-e2e-harness)
+[![Skills Registry](https://img.shields.io/badge/Skills_Registry-componentashwrath%2Fplaywright-tdd-debugging-skills-0A66C2?logo=github)](https://skills.sh/componentashwrath/playwright-tdd-debugging-skills)
+[![Agent Skills Spec](https://img.shields.io/badge/Agent_Skills-v1.12-blue)](https://skills.sh/componentashwrath/playwright-tdd-debugging-skills)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
-[![Agents](https://img.shields.io/badge/Agents-Claude_Code_%7C_Cursor_%7C_Codex_%7C_Windsurf-6E56CF)](https://skills.sh/componentashwrath/playwright-e2e-harness)
+[![Agents](https://img.shields.io/badge/Agents-Claude_Code_%7C_Cursor_%7C_Codex_%7C_Windsurf-6E56CF)](https://skills.sh/componentashwrath/playwright-tdd-debugging-skills)
 
-Production-ready AI coding agent skills for **Playwright E2e Harness** (`playwright`, `playwright-kit`, `cypress`, `testing`, `scraping`, `javascript`, `react`, `vercel`, `typescript`), featuring deterministic workspace baseline diagnostics, architecture boundary rules, and pre-release verification checklists.
+Production-ready AI coding agent skills for **Playwright Tdd Debugging Skills** (`tdd`, `systematic-debugging`, `testing`, `cypress`, `jest`, `git`, `commit`, `documentation`), featuring deterministic workspace baseline diagnostics, architecture boundary rules, and pre-release verification checklists.
 
 ## Quick Install & Baseline Verification
 
-Install and verify workspace baseline in one command with the [`skills`](https://www.npmjs.com/package/skills) CLI:
+Install any skill with the [`skills`](https://www.npmjs.com/package/skills) CLI and run the bundled workspace baseline inspector:
 
 ```bash
-npx -y skills add componentashwrath/playwright-e2e-harness@playwright -y && node .agents/skills/playwright/scripts/check-playwright.mjs --json
+npx -y skills add componentashwrath/playwright-tdd-debugging-skills@tdd -y
+node .agents/skills/tdd/scripts/check-tdd.mjs --json
 ```
 
-Or install the complete repository pack and run diagnostics:
+Or install the complete repository pack:
 
 ```bash
-npx -y skills add componentashwrath/playwright-e2e-harness -y && node .agents/skills/playwright/scripts/check-playwright.mjs --json
-npx -y skills add componentashwrath/playwright-e2e-harness --skill playwright --skill playwright-kit -y && node .agents/skills/playwright/scripts/check-playwright.mjs --json
+npx -y skills add componentashwrath/playwright-tdd-debugging-skills -y
+node .agents/skills/tdd/scripts/check-tdd.mjs --json
 ```
 
-## Included Skills (9)
+## Included Skills (8)
 
 | # | Skill | Domain | Diagnostic Script | Install Command | Summary |
 | ---: | :--- | :--- | :--- | :--- | :--- |
-| 1 | **[`playwright`](./skills/playwright/SKILL.md)** | Browser E2E & Automation | [`check-playwright.mjs`](./skills/playwright/scripts/check-playwright.mjs) | `npx -y skills add componentashwrath/playwright-e2e-harness@playwright -y && node .agents/skills/playwright/scripts/check-playwright.mjs --json` | Production Playwright end-to-end testing using isolated `test.extend` fixtures, accessible role/label locators, det... |
-| 2 | **[`playwright-kit`](./skills/playwright-kit/SKILL.md)** | Browser Automation & E2E Testing | [`check-playwright-kit.mjs`](./skills/playwright-kit/scripts/check-playwright-kit.mjs) | `npx -y skills add componentashwrath/playwright-e2e-harness@playwright-kit -y && node .agents/skills/playwright-kit/scripts/check-playwright-kit.mjs --json` | Production Playwright E2E testing kit implementing custom `test.extend` authenticated fixtures, accessibility role-... |
-| 3 | **[`cypress`](./skills/cypress/SKILL.md)** | Browser E2E & Automation | [`check-cypress.mjs`](./skills/cypress/scripts/check-cypress.mjs) | `npx -y skills add componentashwrath/playwright-e2e-harness@cypress -y && node .agents/skills/cypress/scripts/check-cypress.mjs --json` | Production Cypress E2E testing using cached `cy.session()` authentication, deterministic `cy.intercept()` request a... |
-| 4 | **[`testing`](./skills/testing/SKILL.md)** | Software Architecture & Quality | [`check-testing.mjs`](./skills/testing/scripts/check-testing.mjs) | `npx -y skills add componentashwrath/playwright-e2e-harness@testing -y && node .agents/skills/testing/scripts/check-testing.mjs --json` | Production software testing discipline emphasizing deterministic clocks and seeds, narrow behavioral contracts, bou... |
-| 5 | **[`scraping`](./skills/scraping/SKILL.md)** | Browser E2E & Automation | [`check-scraping.mjs`](./skills/scraping/scripts/check-scraping.mjs) | `npx -y skills add componentashwrath/playwright-e2e-harness@scraping -y && node .agents/skills/scraping/scripts/check-scraping.mjs --json` | Production web scraping and structured data extraction enforcing `robots.txt` compliance, per-host politeness throt... |
-| 6 | **[`javascript`](./skills/javascript/SKILL.md)** | Core Web Languages | [`check-javascript.mjs`](./skills/javascript/scripts/check-javascript.mjs) | `npx -y skills add componentashwrath/playwright-e2e-harness@javascript -y && node .agents/skills/javascript/scripts/check-javascript.mjs --json` | Production modern JavaScript (ES2025 ESM) patterns covering bounded async iteration, composed `AbortSignal` timeout... |
-| 7 | **[`react`](./skills/react/SKILL.md)** | Frontend Frameworks | [`check-react.mjs`](./skills/react/scripts/check-react.mjs) | `npx -y skills add componentashwrath/playwright-e2e-harness@react -y && node .agents/skills/react/scripts/check-react.mjs --json` | Production React 19 component engineering using concurrent transitions, deferred filter values, discriminated reduc... |
-| 8 | **[`vercel`](./skills/vercel/SKILL.md)** | Frontend Hosting & Platforms | [`check-vercel.mjs`](./skills/vercel/scripts/check-vercel.mjs) | `npx -y skills add componentashwrath/playwright-e2e-harness@vercel -y && node .agents/skills/vercel/scripts/check-vercel.mjs --json` | Production Vercel deployment architecture covering `@vercel/functions` background `waitUntil` tasks, explicit `Verc... |
-| 9 | **[`typescript`](./skills/typescript/SKILL.md)** | Core Web Languages | [`check-typescript.mjs`](./skills/typescript/scripts/check-typescript.mjs) | `npx -y skills add componentashwrath/playwright-e2e-harness@typescript -y && node .agents/skills/typescript/scripts/check-typescript.mjs --json` | Production TypeScript architecture enforcing strict compiler safety (`noUncheckedIndexedAccess`, `exactOptionalProp... |
+| 1 | **[`tdd`](./skills/tdd/SKILL.md)** | Software Architecture & Quality | [`check-tdd.mjs`](./skills/tdd/scripts/check-tdd.mjs) | `npx -y skills add componentashwrath/playwright-tdd-debugging-skills@tdd -y` | Production software testing discipline emphasizing deterministic clocks and seeds, narrow behavioral contracts, bou... |
+| 2 | **[`systematic-debugging`](./skills/systematic-debugging/SKILL.md)** | Software Architecture & Quality | [`check-systematic-debugging.mjs`](./skills/systematic-debugging/scripts/check-systematic-debugging.mjs) | `npx -y skills add componentashwrath/playwright-tdd-debugging-skills@systematic-debugging -y` | Systematic root-cause debugging methodology combining evidence-first timeline correlation, deterministic minimal re... |
+| 3 | **[`testing`](./skills/testing/SKILL.md)** | Software Architecture & Quality | [`check-testing.mjs`](./skills/testing/scripts/check-testing.mjs) | `npx -y skills add componentashwrath/playwright-tdd-debugging-skills@testing -y` | Production software testing discipline emphasizing deterministic clocks and seeds, narrow behavioral contracts, bou... |
+| 4 | **[`cypress`](./skills/cypress/SKILL.md)** | Browser E2E & Automation | [`check-cypress.mjs`](./skills/cypress/scripts/check-cypress.mjs) | `npx -y skills add componentashwrath/playwright-tdd-debugging-skills@cypress -y` | Production Cypress E2E testing using cached `cy.session()` authentication, deterministic `cy.intercept()` request a... |
+| 5 | **[`jest`](./skills/jest/SKILL.md)** | Software Architecture & Quality | [`check-jest.mjs`](./skills/jest/scripts/check-jest.mjs) | `npx -y skills add componentashwrath/playwright-tdd-debugging-skills@jest -y` | Production software testing discipline emphasizing deterministic clocks and seeds, narrow behavioral contracts, bou... |
+| 6 | **[`git`](./skills/git/SKILL.md)** | Version Control | [`check-git.mjs`](./skills/git/scripts/check-git.mjs) | `npx -y skills add componentashwrath/playwright-tdd-debugging-skills@git -y` | Production Git version-control discipline covering atomic commit hygiene, safe rebase/merge recovery via reflog, GP... |
+| 7 | **[`commit`](./skills/commit/SKILL.md)** | Version Control | [`check-commit.mjs`](./skills/commit/scripts/check-commit.mjs) | `npx -y skills add componentashwrath/playwright-tdd-debugging-skills@commit -y` | Production Git version-control discipline covering atomic commit hygiene, safe rebase/merge recovery via reflog, GP... |
+| 8 | **[`documentation`](./skills/documentation/SKILL.md)** | Docs And Knowledge Workspaces | [`check-documentation.mjs`](./skills/documentation/scripts/check-documentation.mjs) | `npx -y skills add componentashwrath/playwright-tdd-debugging-skills@documentation -y` | Production technical documentation engineering built on Diataxis separation (tutorials, how-to guides, reference, e... |
 
 ## Workspace Diagnostics
 
 Each skill includes a read-only Node.js ESM workspace inspector under `skills/<slug>/scripts/check-<slug>.mjs` supporting `--json`, `--strict`, `--schema`, and `--cwd <dir>`:
 
 ```bash
-node skills/playwright/scripts/check-playwright.mjs --json
-node skills/playwright/scripts/check-playwright.mjs --schema
+node skills/tdd/scripts/check-tdd.mjs --json
+node skills/tdd/scripts/check-tdd.mjs --schema
 ```
 
 ## License
